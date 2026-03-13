@@ -1,0 +1,260 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ── Overlay ── */
+.ticket-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: overlayIn 0.2s ease both;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Modal ── */
+.ticket-modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  animation: ticketIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ticketIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Close button ── */
+.ticket-close {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #64748b;
+  font-size: 0.75rem;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.ticket-close:hover { background: rgba(239,68,68,0.15); color: #f87171; border-color: rgba(239,68,68,0.3); }
+
+/* ── Ticket wrapper ── */
+.ticket-wrapper {
+  width: 420px;
+  background: #060f1e;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(0, 229, 255, 0.08),
+    0 30px 80px rgba(0, 0, 0, 0.6),
+    0 0 60px rgba(0, 229, 255, 0.06);
+}
+
+/* ── Header strip ── */
+.ticket-header {
+  background: linear-gradient(135deg, #00e5ff15 0%, #6366f110 100%);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.1);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ticket-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ticket-brand-icon {
+  color: #00e5ff;
+  font-size: 0.9rem;
+}
+.ticket-brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #e8f0fe;
+  letter-spacing: -0.01em;
+}
+
+.ticket-category {
+  font-size: 0.75rem;
+  color: #00e5ff;
+  background: rgba(0, 229, 255, 0.08);
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  padding: 3px 10px;
+  border-radius: 100px;
+  text-transform: capitalize;
+}
+
+/* ── Body ── */
+.ticket-body {
+  padding: 24px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ticket-event-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: #e8f0fe;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.ticket-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.ticket-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ticket-info-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #334155;
+  font-weight: 500;
+}
+
+.ticket-info-value {
+  font-size: 0.88rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.ticket-seats {
+  color: #00e5ff;
+  font-size: 0.82rem;
+}
+
+.ticket-amount {
+  color: #22c55e;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* ── Tear line ── */
+.ticket-tear {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0 -1px;
+}
+
+.tear-line {
+  flex: 1;
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(0, 229, 255, 0.2) 0px,
+    rgba(0, 229, 255, 0.2) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+.tear-circle {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: #030810;
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  flex-shrink: 0;
+}
+.tear-circle.left  { margin-left: -10px; }
+.tear-circle.right { margin-right: -10px; }
+
+/* ── Footer ── */
+.ticket-footer {
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: rgba(0, 229, 255, 0.02);
+}
+
+.ticket-footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ticket-ref-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #334155;
+}
+
+.ticket-ref {
+  font-family: monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #00e5ff;
+  letter-spacing: 0.08em;
+}
+
+.ticket-footer-note {
+  font-size: 0.7rem;
+  color: #1e293b;
+  margin-top: 4px;
+}
+
+.ticket-qr {
+  padding: 8px;
+  background: rgba(0, 229, 255, 0.04);
+  border: 1px solid rgba(0, 229, 255, 0.1);
+  border-radius: 10px;
+}
+
+/* ── Download button ── */
+.ticket-download-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #00e5ff;
+  color: #060d1a;
+  border: none;
+  padding: 11px 28px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 0 24px rgba(0, 229, 255, 0.25);
+  transition: transform 0.2s, box-shadow 0.2s;
+  width: 100%;
+  justify-content: center;
+}
+.ticket-download-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 36px rgba(0, 229, 255, 0.4);
+}
+
+@media (max-width: 480px) {
+  .ticket-wrapper { width: 100%; }
+}

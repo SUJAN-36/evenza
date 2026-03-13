@@ -1,0 +1,286 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+.saved-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 100px 24px 60px;
+  font-family: 'DM Sans', sans-serif;
+  overflow-y: auto;
+}
+
+.saved-page .orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+}
+.saved-page .orb-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.07) 0%, transparent 70%);
+  top: -100px; left: -100px;
+}
+.saved-page .orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.06) 0%, transparent 70%);
+  bottom: -80px; right: -60px;
+}
+.saved-page .grid-overlay {
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none; z-index: 0;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 100%);
+}
+
+.saved-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Back button ── */
+.saved-page .back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #64748b;
+  font-size: 0.85rem;
+  font-family: 'DM Sans', sans-serif;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: fit-content;
+  transition: color 0.2s, border-color 0.2s;
+}
+.saved-page .back-btn:hover { color: #e2e8f0; border-color: rgba(255,255,255,0.2); }
+
+/* ── Header ── */
+.saved-header { display: flex; flex-direction: column; gap: 6px; }
+
+.saved-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: #e8f0fe;
+  letter-spacing: -0.02em;
+}
+
+.saved-subtitle { font-size: 0.9rem; color: #475569; }
+
+.saved-count-chip {
+  width: fit-content;
+  padding: 4px 14px;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background: rgba(0, 229, 255, 0.08);
+  color: #00e5ff;
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  margin-top: 4px;
+}
+
+/* ── Grid ── */
+.saved-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* ── Card ── */
+.saved-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+.saved-card:hover {
+  border-color: rgba(0, 229, 255, 0.2);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3), 0 0 20px rgba(0,229,255,0.05);
+}
+
+/* ── Card image ── */
+.saved-card-img {
+  position: relative;
+  height: 160px;
+  background: rgba(255,255,255,0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.saved-img-placeholder { font-size: 2.5rem; opacity: 0.3; }
+
+.saved-card-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(6,13,26,0.7) 100%);
+}
+
+.saved-card-category {
+  position: absolute;
+  top: 10px; left: 10px;
+  font-size: 0.7rem;
+  text-transform: capitalize;
+  background: rgba(6,13,26,0.7);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #94a3b8;
+  padding: 3px 10px;
+  border-radius: 100px;
+  backdrop-filter: blur(4px);
+}
+
+/* ── Unsave button ── */
+.unsave-btn {
+  position: absolute;
+  top: 10px; right: 10px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: rgba(239,68,68,0.15);
+  border: 1px solid rgba(239,68,68,0.25);
+  color: #ef4444;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 2;
+}
+.unsave-btn:hover {
+  background: rgba(239,68,68,0.28);
+  border-color: rgba(239,68,68,0.5);
+  transform: scale(1.1);
+}
+.unsave-btn.removing { opacity: 0.5; pointer-events: none; }
+
+/* ── Card body ── */
+.saved-card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.saved-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.saved-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.saved-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #475569;
+}
+
+.saved-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.saved-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #e8f0fe;
+}
+.price-free { color: #22c55e; font-size: 1rem; }
+
+.book-now-btn {
+  background: transparent;
+  border: 1px solid rgba(0,229,255,0.25);
+  color: #00e5ff;
+  font-size: 0.78rem;
+  font-family: 'DM Sans', sans-serif;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.book-now-btn:hover {
+  background: rgba(0,229,255,0.08);
+  border-color: rgba(0,229,255,0.45);
+}
+
+/* ── States ── */
+.saved-loading, .saved-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 80px 0;
+  color: #334155;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 32px; height: 32px;
+  border: 2px solid rgba(0, 229, 255, 0.1);
+  border-top-color: #00e5ff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.empty-icon { font-size: 3rem; opacity: 0.4; }
+
+.saved-empty h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.saved-empty p { font-size: 0.85rem; color: #334155; }
+
+.browse-btn {
+  background: #00e5ff;
+  color: #060d1a;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  margin-top: 8px;
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.browse-btn:hover { transform: translateY(-2px); box-shadow: 0 0 32px rgba(0, 229, 255, 0.35); }
+
+@media (max-width: 600px) {
+  .saved-grid { grid-template-columns: 1fr; }
+}
