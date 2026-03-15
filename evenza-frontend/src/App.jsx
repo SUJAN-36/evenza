@@ -10,6 +10,7 @@ import EventDetail from "./pages/EventDetail";
 import Booking from "./pages/Booking";
 import MyBookings from "./pages/MyBookings";
 import SavedEvents from "./pages/SavedEvents";
+import Profile from "./pages/Profile";
 
 function App() {
   return (
@@ -26,6 +27,8 @@ function App() {
         <Route path="/booking/:id" element={<Booking />} />
         <Route path="/my-bookings" element={<MyBookings />} />
         <Route path="/saved" element={<SavedEvents />} />
+        <Route path="/profile" element={<Profile />} />
+
       </Routes>
     </>
   );

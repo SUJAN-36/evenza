@@ -15,3 +15,7 @@ body {
   background-attachment: fixed;
   min-height: 100vh;
 }
+
+button {
+  font-family: 'DM Sans', sans-serif;
+}

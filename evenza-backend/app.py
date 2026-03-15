@@ -6,6 +6,7 @@ from routes.events import events_bp
 from routes.bookings import bookings_bp
 from routes.users import users_bp
 from routes.saved import saved_bp
+from routes.profile import profile_bp
 import os
 
 app = Flask(__name__)
@@ -22,6 +23,7 @@ app.register_blueprint(events_bp,  url_prefix="/api/events")
 app.register_blueprint(bookings_bp,url_prefix="/api/bookings")
 app.register_blueprint(users_bp,   url_prefix="/api/users")
 app.register_blueprint(saved_bp,   url_prefix="/api/saved")
+app.register_blueprint(profile_bp, url_prefix="/api/profile")
 
 @app.route("/uploads/<filename>")
 def uploaded_file(filename):
