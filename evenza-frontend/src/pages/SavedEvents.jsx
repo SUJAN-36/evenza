@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { savedAPI } from "../services/api";
 import "../styles/savedevents.css";
+import PageTransition from "../components/PageTransition";
 
 function SavedEvents() {
   const navigate = useNavigate();
@@ -30,6 +31,7 @@ function SavedEvents() {
   };
 
   return (
+    <PageTransition>
     <div className="saved-page">
       <div className="orb orb-1" />
       <div className="orb orb-2" />
@@ -131,6 +133,7 @@ function SavedEvents() {
         )}
       </div>
     </div>
+    </PageTransition>
   );
 }
 

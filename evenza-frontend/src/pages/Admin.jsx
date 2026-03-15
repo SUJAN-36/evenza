@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { eventsAPI, bookingsAPI, usersAPI, uploadImage } from "../services/api";
 import "../styles/admin.css";
+import PageTransition from "../components/PageTransition";
 
 const emptyEvent = { 
   title: "", category: "concert", date: "", time: "", location: "", 
@@ -18,6 +19,7 @@ const icons = {
 // ── Stat Card ──
 function StatCard({ label, value, icon, color }) {
   return (
+    <PageTransition>
     <div className="stat-card">
       <div className="stat-card-icon" style={{ background: `${color}15`, color }}>{icon}</div>
       <div>
@@ -25,6 +27,7 @@ function StatCard({ label, value, icon, color }) {
         <p className="stat-card-label">{label}</p>
       </div>
     </div>
+    </PageTransition>
   );
 }
 

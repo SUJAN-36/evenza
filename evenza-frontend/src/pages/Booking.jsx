@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { eventsAPI, bookingsAPI } from "../services/api";
 import "../styles/booking.css";
+import PageTransition from "../components/PageTransition";
 
 const generateSeats = (rows, cols, bookedCount) => {
   const rowLabels = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".slice(0, rows).split("");
@@ -122,6 +123,7 @@ function Booking() {
   };
 
   return (
+    <PageTransition>
     <div className="booking-page">
       <div className="orb orb-1" />
       <div className="orb orb-2" />
@@ -369,6 +371,7 @@ function Booking() {
         </div>
       </div>
     </div>
+    </PageTransition>
   );
 }
 

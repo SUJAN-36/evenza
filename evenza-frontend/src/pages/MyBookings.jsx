@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { bookingsAPI } from "../services/api";
 import Ticket from "../components/Ticket";
 import "../styles/mybookings.css";
+import PageTransition from "../components/PageTransition";
 
 function MyBookings() {
   const navigate = useNavigate();
@@ -48,8 +49,8 @@ function MyBookings() {
   const statusColor = { confirmed: "#22c55e", cancelled: "#ef4444", pending: "#eab308" };
 
   const BookingCard = ({ booking }) => (
-    <div className={`booking-card ${booking.status}`}>
-      <div className="booking-card-left">
+    <div className={`mybooking-card ${booking.status}`}>
+      <div className="mybooking-card-left">
         <div className="booking-event-icon">🎟️</div>
         <div className="booking-info">
           <h3 className="booking-event-title">{booking.event_title}</h3>
@@ -90,7 +91,7 @@ function MyBookings() {
         </div>
       </div>
 
-      <div className="booking-card-right">
+      <div className="mybooking-card-right">
         <div className="booking-amount">
           {booking.total_amount === 0 ? (
             <span className="amount-free">Free</span>
@@ -137,6 +138,7 @@ function MyBookings() {
   );
 
   return (
+    <PageTransition>
     <div className="mybookings-page">
       {selectedTicket && (
         <Ticket booking={selectedTicket} onClose={() => setSelectedTicket(null)} />
@@ -204,6 +206,7 @@ function MyBookings() {
         )}
       </div>
     </div>
+    </PageTransition>
   );
 }
 

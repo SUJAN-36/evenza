@@ -1,7 +1,9 @@
 import "../styles/about.css";
+import PageTransition from "../components/PageTransition";
 
 function About() {
   return (
+    <PageTransition>
     <div className="about-page">
       {/* Background effects */}
       <div className="orb orb-1" />
@@ -100,6 +102,7 @@ function About() {
 
       </div>
     </div>
+    </PageTransition>
   );
 }
 

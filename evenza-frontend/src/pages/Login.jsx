@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { authAPI, setStoredUser } from "../services/api";
 import "../styles/auth.css";
+import PageTransition from "../components/PageTransition";
 
 function Login() {
   const navigate = useNavigate();
@@ -36,6 +37,7 @@ function Login() {
   };
 
   return (
+    <PageTransition>
     <div className="auth-page">
       <div className="orb orb-1" />
       <div className="orb orb-2" />
@@ -109,6 +111,7 @@ function Login() {
         </p>
       </div>
     </div>
+    </PageTransition>
   );
 }
 

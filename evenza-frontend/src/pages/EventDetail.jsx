@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { eventsAPI } from "../services/api";
 import "../styles/eventdetail.css";
+import PageTransition from "../components/PageTransition";
 
 function EventDetail() {
   const { id } = useParams();
@@ -46,6 +47,7 @@ function EventDetail() {
   const categoryEmojis = { concert: "🎵", sports: "⚽", online: "💻", others: "🎭" };
 
   return (
+    <PageTransition>
     <div className="eventdetail-page">
       <div className="orb orb-1" />
       <div className="orb orb-2" />
@@ -143,6 +145,7 @@ function EventDetail() {
         </div>
       </div>
     </div>
+    </PageTransition>
   );
 }
 

@@ -1,8 +1,10 @@
 import "../styles/home.css";
 import { Link } from "react-router-dom";
+import PageTransition from "../components/PageTransition";
 
 function Home() {
   return (
+    <PageTransition>
     <div className="hero">
       {/* Ambient background orbs */}
       <div className="orb orb-1" />
@@ -59,6 +61,7 @@ function Home() {
       {/* Decorative glow ring */}
       <div className="glow-ring" />
     </div>
+    </PageTransition>
   );
 }
 

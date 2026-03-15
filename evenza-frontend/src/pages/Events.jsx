@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { eventsAPI, savedAPI } from "../services/api";
 import "../styles/events.css";
+import PageTransition from "../components/PageTransition";
 
 const categories = [
   { id: "all",     label: "✦ All Events" },
@@ -17,6 +18,7 @@ function EventCard({ event, savedIds, onToggleSave }) {
   const isSaved = savedIds.includes(event.id);
 
   return (
+    <PageTransition>
     <div className="event-card" onClick={() => navigate(`/events/${event.id}`)} style={{ cursor: "pointer" }}>
       <div className="event-card-img"
         style={event.image_url ? { backgroundImage: `url(${event.image_url})`, backgroundSize: "cover", backgroundPosition: "center" } : {}}>
@@ -65,6 +67,7 @@ function EventCard({ event, savedIds, onToggleSave }) {
         </div>
       </div>
     </div>
+    </PageTransition>
   );
 }
 

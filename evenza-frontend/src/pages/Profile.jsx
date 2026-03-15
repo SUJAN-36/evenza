@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { getStoredUser, setStoredUser } from "../services/api";
 import "../styles/profile.css";
+import PageTransition from "../components/PageTransition";
 
 const BASE_URL = "http://127.0.0.1:5000/api";
 
@@ -104,6 +105,7 @@ function Profile() {
   );
 
   return (
+    <PageTransition>
     <div className="profile-page">
       <div className="orb orb-1" />
       <div className="orb orb-2" />
@@ -268,6 +270,7 @@ function Profile() {
         </div>
       </div>
     </div>
+    </PageTransition>
   );
 }
 
