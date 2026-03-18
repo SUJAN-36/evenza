@@ -81,6 +81,7 @@ function Events() {
 
   const fetchEvents = async (cat, q) => {
     setLoading(true);
+    await new Promise(r => setTimeout(r, 800)); //800ms delay
     setError("");
     try {
       const params = {};
@@ -150,9 +151,21 @@ function Events() {
         </div>
 
         {loading ? (
-          <div className="events-loading">
-            <div className="loading-spinner" />
-            <p>Loading events...</p>
+          <div className="events-grid">
+            {[...Array(6)].map((_, i) => (
+              <div key={i} className="skeleton-card">
+                <div className="skeleton-img" />
+                <div className="skeleton-body">
+                  <div className="skeleton-line long" />
+                  <div className="skeleton-line short" />
+                  <div className="skeleton-line short" />
+                  <div className="skeleton-footer">
+                    <div className="skeleton-price" />
+                    <div className="skeleton-btn" />
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         ) : error ? (
           <div className="events-error"><span>⚠️</span><p>{error}</p></div>
