@@ -4,7 +4,7 @@ import { getStoredUser, setStoredUser } from "../services/api";
 import "../styles/profile.css";
 import PageTransition from "../components/PageTransition";
 
-const BASE_URL = "http://127.0.0.1:5000/api";
+const BASE_URL = "https://evenza-ss9v.onrender.com";
 
 function request(method, path, body) {
   const user = getStoredUser();

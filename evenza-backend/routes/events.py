@@ -172,5 +172,5 @@ def upload_image():
     filepath = os.path.join(UPLOAD_FOLDER, filename)
     file.save(filepath)
 
-    image_url = f"http://127.0.0.1:5000/uploads/{filename}"
+    image_url = f"https://evenza-ss9v.onrender.com/uploads/{filename}"
     return jsonify({"image_url": image_url}), 200
