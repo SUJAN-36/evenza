@@ -12,6 +12,7 @@ import Booking from "./pages/Booking";
 import MyBookings from "./pages/MyBookings";
 import SavedEvents from "./pages/SavedEvents";
 import Profile from "./pages/Profile";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   const location = useLocation();
@@ -24,14 +25,28 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
-          <Route path="/admin" element={<Admin />} />
           <Route path="/about" element={<About />} />
-          <Route path="/events" element={<Events />} />
-          <Route path="/events/:id" element={<EventDetail />} />
-          <Route path="/booking/:id" element={<Booking />} />
-          <Route path="/my-bookings" element={<MyBookings />} />
-          <Route path="/saved" element={<SavedEvents />} />
-          <Route path="/profile" element={<Profile />} />
+          <Route path="/admin" element={
+          <ProtectedRoute adminOnly={true}><Admin /></ProtectedRoute>
+        } />
+        <Route path="/events" element={
+          <ProtectedRoute><Events /></ProtectedRoute>
+        } />
+        <Route path="/events/:id" element={
+          <ProtectedRoute><EventDetail /></ProtectedRoute>
+        } />
+        <Route path="/booking/:id" element={
+          <ProtectedRoute><Booking /></ProtectedRoute>
+        } />
+        <Route path="/my-bookings" element={
+          <ProtectedRoute><MyBookings /></ProtectedRoute>
+        } />
+        <Route path="/saved" element={
+          <ProtectedRoute><SavedEvents /></ProtectedRoute>
+        } />
+        <Route path="/profile" element={
+          <ProtectedRoute><Profile /></ProtectedRoute>
+        } />
         </Routes>
       </AnimatePresence>
     </>

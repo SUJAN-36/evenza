@@ -16,7 +16,7 @@ app.config["SESSION_COOKIE_SAMESITE"] = "None"
 app.config["SESSION_COOKIE_SECURE"] = False
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 
-CORS(app, supports_credentials=True, origins=["http://localhost:5173"])
+CORS(app, supports_credentials=True)
 
 app.register_blueprint(auth_bp,    url_prefix="/api/auth")
 app.register_blueprint(events_bp,  url_prefix="/api/events")
@@ -32,4 +32,4 @@ def uploaded_file(filename):
 if __name__ == "__main__":
     os.makedirs("uploads", exist_ok=True)
     init_db()
-    app.run(debug=True, port=5000)
+    app.run(host="0.0.0.0", port=10000)
