@@ -1,4 +1,4 @@
-const BASE_URL = "https://evenza-ss9v.onrender.com";
+const BASE_URL = "https://evenza-ss9v.onrender.com/api";
 
 // Store user in localStorage after login
 export const getStoredUser = () => {
@@ -18,7 +18,7 @@ const request = async (method, endpoint, body = null) => {
     headers["X-User-Role"] = user.role;
   }
 
-  const options = { method, headers, credentials: "include" };
+  const options = { method, headers, credentials: "omit" };
   if (body) options.body = JSON.stringify(body);
 
   const res = await fetch(`${BASE_URL}${endpoint}`, options);
@@ -76,7 +76,7 @@ export const uploadImage = async (file) => {
 
   const res = await fetch("https://evenza-ss9v.onrender.com/api/events/upload-image", {
     method: "POST",
-    credentials: "include",
+    credentials: "omit",
     headers,
     body: formData,
   });

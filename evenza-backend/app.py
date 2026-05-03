@@ -16,7 +16,7 @@ app.config["SESSION_COOKIE_SAMESITE"] = "None"
 app.config["SESSION_COOKIE_SECURE"] = False
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 
-CORS(app, supports_credentials=True, resources={r"/*": {"origins": "*"}})
+CORS(app)
 
 app.register_blueprint(auth_bp,    url_prefix="/api/auth")
 app.register_blueprint(events_bp,  url_prefix="/api/events")
