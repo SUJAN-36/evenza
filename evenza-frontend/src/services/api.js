@@ -8,13 +8,13 @@ export const getStoredUser = () => {
 export const setStoredUser = (user) => localStorage.setItem("evenza_user", JSON.stringify(user));
 export const clearStoredUser = () => localStorage.removeItem("evenza_user");
 
-const request = async (method, endpoint, body = null) => {
+// ✅ FIX: exported request
+export const request = async (method, endpoint, body = null) => {
   const user = getStoredUser();
   const headers = { "Content-Type": "application/json" };
 
-  // Send user_id and role as headers so Flask can identify the user
   if (user) {
-    headers["X-User-Id"]   = user.id;
+    headers["X-User-Id"] = user.id;
     headers["X-User-Role"] = user.role;
   }
 
@@ -23,6 +23,7 @@ const request = async (method, endpoint, body = null) => {
 
   const res = await fetch(`${BASE_URL}${endpoint}`, options);
   const data = await res.json();
+
   if (!res.ok) throw new Error(data.error || "Something went wrong");
   return data;
 };
@@ -66,8 +67,9 @@ export const usersAPI = {
 export const uploadImage = async (file) => {
   const user = getStoredUser();
   const headers = {};
+
   if (user) {
-    headers["X-User-Id"]   = user.id;
+    headers["X-User-Id"] = user.id;
     headers["X-User-Role"] = user.role;
   }
 
@@ -80,11 +82,13 @@ export const uploadImage = async (file) => {
     headers,
     body: formData,
   });
+
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || "Upload failed");
   return data;
 };
 
+// ── Saved ──
 export const savedAPI = {
   getAll:   ()   => request("GET",    "/saved/"),
   getIds:   ()   => request("GET",    "/saved/ids"),
