@@ -81,7 +81,7 @@ function Events() {
 
   const fetchEvents = async (cat, q) => {
     setLoading(true);
-    await new Promise(r => setTimeout(r, 800)); //800ms delay
+    
     setError("");
     try {
       const params = {};
