@@ -10,6 +10,7 @@
   padding: 14px 24px;
   display: flex;
   justify-content: center;
+  
 }
 
 .navbar-inner {
@@ -25,6 +26,8 @@
   padding: 8px 8px 8px 20px;
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
   animation: slideDown 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  backdrop-filter: blur(2px);
+background: rgba(10,10,20,0.6);
 }
 
 @keyframes slideDown {
@@ -108,21 +111,83 @@
 }
 .navbar-signin:hover { color: #e2e8f0; }
 
+/* ── Evenza navbar CTA ── */
 .navbar-cta {
-  background: #00e5ff;
-  color: #060d1a;
+  position: relative;
+
+  background: #060d1a;
+  color: #e8f0fe;
+
   text-decoration: none;
   font-size: 0.875rem;
   font-weight: 600;
   font-family: 'DM Sans', sans-serif;
+
   padding: 8px 20px;
   border-radius: 100px;
-  transition: box-shadow 0.2s, transform 0.2s;
-  box-shadow: 0 0 20px rgba(0, 229, 255, 0.25);
+
+  overflow: hidden;
+  z-index: 1;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
-.navbar-cta:hover {
-  box-shadow: 0 0 32px rgba(0, 229, 255, 0.45);
-  transform: translateY(-1px);
+
+/* animated border */
+.navbar-cta::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:inherit;
+
+  background: linear-gradient(
+    90deg,
+    #00d9ff,
+    #0059ff,
+    #00e5ff,
+    #7dd3fc,
+    #00d9ff
+  );
+
+  background-size:300%;
+  z-index:-2;
+
+  animation:borderMove 6s linear infinite;
+}
+
+/* inner layer */
+.navbar-cta::after{
+  content:"";
+  position:absolute;
+  inset:2px;
+
+  border-radius:100px;
+  background:#060d1a;
+
+  z-index:-1;
+}
+
+.navbar-cta:hover{
+  transform:translateY(-2px);
+
+  box-shadow:
+  0 0 12px rgba(0,217,255,0.35),
+  0 0 24px rgba(79,140,255,0.2);
+}
+
+.navbar-cta:active{
+  transform:scale(.98);
+}
+
+@keyframes borderMove{
+  from{
+    background-position:0%;
+  }
+
+  to{
+    background-position:300%;
+  }
 }
 
 /* ── Profile button ── */
@@ -265,8 +330,7 @@
 .logout-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(8px);
+  background:transparent;
   z-index: 999;
   display: flex;
   align-items: center;
@@ -280,47 +344,54 @@
 }
 
 .logout-modal {
-  background: rgba(8, 16, 30, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
-  padding: 32px;
+  background: rgba(6, 13, 26, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 36px 32px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  max-width: 340px;
+  max-width: 360px;
   width: 90%;
-  box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(0,229,255,0.05);
-  animation: modalIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 30px 80px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  animation: modalIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes modalIn {
-  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  from { opacity: 0; transform: scale(0.92) translateY(16px); }
   to   { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 .logout-icon {
-  width: 56px; height: 56px;
+  width: 60px; height: 60px;
   border-radius: 50%;
-  background: rgba(0, 229, 255, 0.08);
-  border: 1px solid rgba(0, 229, 255, 0.2);
+  background: rgba(0, 229, 255, 0.06);
+  border: 1px solid rgba(0, 229, 255, 0.15);
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 4px;
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.1);
 }
 
 .logout-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 600;
   color: #e8f0fe;
   margin: 0;
+  letter-spacing: -0.01em;
 }
 
 .logout-subtitle {
   font-size: 0.82rem;
   color: #475569;
   text-align: center;
-  line-height: 1.6;
+  line-height: 1.7;
   margin: 0;
 }
 
@@ -333,35 +404,44 @@
 
 .logout-cancel-btn {
   flex: 1;
-  background: transparent;
-  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   color: #64748b;
-  padding: 10px;
-  border-radius: 10px;
+  padding: 11px;
+  border-radius: 12px;
   font-size: 0.875rem;
   font-family: 'DM Sans', sans-serif;
   cursor: pointer;
   transition: all 0.2s;
+  backdrop-filter: blur(8px);
 }
-.logout-cancel-btn:hover { color: #e2e8f0; border-color: rgba(255,255,255,0.2); }
+.logout-cancel-btn:hover {
+  color: #e2e8f0;
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.07);
+}
 
 .logout-confirm-btn {
   flex: 1;
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.25);
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
   color: #f87171;
-  padding: 10px;
-  border-radius: 10px;
+  padding: 11px;
+  border-radius: 12px;
   font-size: 0.875rem;
   font-weight: 600;
   font-family: 'DM Sans', sans-serif;
   cursor: pointer;
   transition: all 0.2s;
+  backdrop-filter: blur(8px);
 }
 .logout-confirm-btn:hover {
-  background: rgba(239, 68, 68, 0.2);
-  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(239, 68, 68, 0.4);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.15);
 }
+
+
 
 /* ── Responsive ── */
 @media (max-width: 600px) {

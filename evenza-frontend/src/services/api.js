@@ -1,4 +1,4 @@
-const BASE_URL = "https://evenza-ss9v.onrender.com/api";
+const BASE_URL = "https://sujan36.pythonanywhere.com/api";
 
 // Store user in localStorage after login
 export const getStoredUser = () => {
@@ -8,22 +8,21 @@ export const getStoredUser = () => {
 export const setStoredUser = (user) => localStorage.setItem("evenza_user", JSON.stringify(user));
 export const clearStoredUser = () => localStorage.removeItem("evenza_user");
 
-// ✅ FIX: exported request
-export const request = async (method, endpoint, body = null) => {
+const request = async (method, endpoint, body = null) => {
   const user = getStoredUser();
   const headers = { "Content-Type": "application/json" };
 
+  // Send user_id and role as headers so Flask can identify the user
   if (user) {
-    headers["X-User-Id"] = user.id;
+    headers["X-User-Id"]   = user.id;
     headers["X-User-Role"] = user.role;
   }
 
-  const options = { method, headers, credentials: "omit" };
+  const options = { method, headers, credentials: "include" };
   if (body) options.body = JSON.stringify(body);
 
   const res = await fetch(`${BASE_URL}${endpoint}`, options);
   const data = await res.json();
-
   if (!res.ok) throw new Error(data.error || "Something went wrong");
   return data;
 };
@@ -67,28 +66,25 @@ export const usersAPI = {
 export const uploadImage = async (file) => {
   const user = getStoredUser();
   const headers = {};
-
   if (user) {
-    headers["X-User-Id"] = user.id;
+    headers["X-User-Id"]   = user.id;
     headers["X-User-Role"] = user.role;
   }
 
   const formData = new FormData();
   formData.append("image", file);
 
-  const res = await fetch("https://evenza-ss9v.onrender.com/api/events/upload-image", {
+  const res = await fetch("https://sujan36.pythonanywhere.com/api/events/upload-image", {
     method: "POST",
-    credentials: "omit",
+    credentials: "include",
     headers,
     body: formData,
   });
-
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || "Upload failed");
   return data;
 };
 
-// ── Saved ──
 export const savedAPI = {
   getAll:   ()   => request("GET",    "/saved/"),
   getIds:   ()   => request("GET",    "/saved/ids"),

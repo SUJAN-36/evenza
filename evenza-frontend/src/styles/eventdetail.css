@@ -305,39 +305,84 @@
 .book-now-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  background: #00e5ff;
-  color: #060d1a;
-  border: none;
+  background: #060d1a !important;
+  color: #e8f0fe !important;
+  border:none !important;
   padding: 13px 28px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   font-family: 'DM Sans', sans-serif;
-  border-radius: 8px;
+  border-radius: 12px  !important;
   cursor: pointer;
-  position: relative;
   overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  box-shadow: 0 0 24px rgba(0, 229, 255, 0.25);
+  z-index: 1;
+  width: fit-content;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease, !important;
+
 }
 
 .book-now-btn::before {
-  content: '';
+  content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
-  opacity: 0;
-  transition: opacity 0.2s;
+  inset: -2px;
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    #00d9ff,
+    #4f8cff,
+    #00e5ff,
+    #7dd3fc,
+    #00d9ff
+  );
+
+  background-size: 300%;
+  z-index: -2;
+
+  animation: borderMove 6s linear infinite;
 }
 
+/* inner dark layer */
+.book-now-btn::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+
+  border-radius: 10px;
+
+  background: #060d1a;
+
+  z-index: -1;
+}
+
+/* hover */
 .book-now-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 36px rgba(0, 229, 255, 0.4);
+  transform: translateY(-3px) scale(1.02);
+
+  box-shadow:
+    0 0 15px rgba(0,217,255,0.35),
+    0 0 35px rgba(79,140,255,0.25);
 }
 
-.book-now-btn:hover::before { opacity: 1; }
-.book-now-btn:active { transform: translateY(0); }
+/* click */
+.book-now-btn:active {
+  transform: scale(0.98);
+}
 
+
+
+@keyframes borderMove {
+  0% {
+    background-position: 0%;
+  }
+
+  100% {
+    background-position: 300%;
+  }
+}
 /* ── Not found ── */
 .not-found {
   display: flex;

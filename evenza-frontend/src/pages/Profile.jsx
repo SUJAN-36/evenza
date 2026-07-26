@@ -3,10 +3,23 @@ import { useNavigate } from "react-router-dom";
 import { getStoredUser, setStoredUser } from "../services/api";
 import "../styles/profile.css";
 import PageTransition from "../components/PageTransition";
-import { request } from "../services/api";
 
+const BASE_URL = "https://sujan36.pythonanywhere.com/api";
 
-
+function request(method, path, body) {
+  const user = getStoredUser();
+  const headers = { "Content-Type": "application/json" };
+  if (user) {
+    headers["X-User-Id"] = user.id;
+    headers["X-User-Role"] = user.role;
+  }
+  return fetch(BASE_URL + path, { method, headers, credentials: "include", body: body ? JSON.stringify(body) : undefined })
+    .then(async (r) => {
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || "Request failed");
+      return data;
+    });
+}
 
 function Profile() {
   const navigate = useNavigate();

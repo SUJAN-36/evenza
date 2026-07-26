@@ -174,15 +174,46 @@
 /* ── Event Card ── */
 .event-card {
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  border: none;
   border-radius: 16px;
   overflow: hidden;
-  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+  transition: transform 0.25s, box-shadow 0.25s;
+  position: relative;
+  z-index: 1;
 }
+
+.event-card::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 18px;
+  background: linear-gradient(90deg, #00e5ff, #a855f7, #00ffff, #a855f7);
+  background-size: 200%;
+  z-index: -2;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  animation: borderMove 3s linear infinite;
+}
+
+.event-card::after {
+  content: '';
+  position: absolute;
+  inset: 1.1px;
+  border-radius: 15px;
+  background: #060d1a;
+  z-index: -1;
+}
+
 .event-card:hover {
-  border-color: rgba(0, 229, 255, 0.2);
   transform: translateY(-4px);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.3), 0 0 20px rgba(0,229,255,0.05);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3), 0 0 20px rgba(0,229,255,0.08);
+}
+
+.event-card:hover::before {
+  opacity: 1;
 }
 
 /* ── Card image ── */
@@ -194,6 +225,12 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  transition: background-size 0.4s ease;
+  background-size: 100% !important;
+}
+
+.event-card:hover .event-card-img {
+  background-size: 103% !important;
 }
 
 .event-card-img-placeholder { font-size: 3rem; opacity: 0.25; }
@@ -219,8 +256,7 @@
 
 /* ── Card body ── */
 .event-card-body {
-  padding: 16px;
-  display: flex;
+  padding: 16px 16px 24px 16px;
   flex-direction: column;
   gap: 10px;
 }

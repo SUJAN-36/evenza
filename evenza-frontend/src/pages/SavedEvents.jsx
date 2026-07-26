@@ -63,7 +63,7 @@ function SavedEvents() {
             <span className="empty-icon">🤍</span>
             <h3>Nothing saved yet</h3>
             <p>Tap the heart on any event to save it here.</p>
-            <button className="browse-btn" onClick={() => navigate("/events")}>Browse Events</button>
+            <button className="browse-btn" onClick={() => navigate("/events")}><span>Browse Events</span></button>
           </div>
         ) : (
           <div className="saved-grid">

@@ -111,7 +111,7 @@ function Ticket({ booking, onClose }) {
             <polyline points="7 10 12 15 17 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
             <line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
           </svg>
-          Download Ticket
+          <span>Download Ticket</span>
         </button>
 
       </div>

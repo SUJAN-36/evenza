@@ -18,7 +18,7 @@ function EventCard({ event, savedIds, onToggleSave }) {
   const isSaved = savedIds.includes(event.id);
 
   return (
-    
+    <PageTransition>
     <div className="event-card" onClick={() => navigate(`/events/${event.id}`)} style={{ cursor: "pointer" }}>
       <div className="event-card-img"
         style={event.image_url ? { backgroundImage: `url(${event.image_url})`, backgroundSize: "cover", backgroundPosition: "center" } : {}}>
@@ -67,7 +67,7 @@ function EventCard({ event, savedIds, onToggleSave }) {
         </div>
       </div>
     </div>
-
+    </PageTransition>
   );
 }
 
@@ -81,7 +81,6 @@ function Events() {
 
   const fetchEvents = async (cat, q) => {
     setLoading(true);
-    
     setError("");
     try {
       const params = {};
@@ -122,7 +121,6 @@ function Events() {
   };
 
   return (
-    <PageTransition>
     <div className="events-page">
       <div className="orb orb-1" />
       <div className="orb orb-2" />
@@ -189,7 +187,6 @@ function Events() {
         )}
       </div>
     </div>
-    </PageTransition>
   );
 }
 

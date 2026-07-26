@@ -41,6 +41,7 @@ function Booking() {
   const [bank, setBank] = useState("");
   const [booking, setBooking] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const [processing, setProcessing] = useState(false);
   const [error, setError] = useState("");
 
   const [seats, setSeats] = useState([]);
@@ -104,23 +105,34 @@ function Booking() {
   };
 
   const handleConfirm = async () => {
-    setSubmitting(true);
-    setError("");
-    try {
-      const data = await bookingsAPI.create({
-        event_id: event.id,
-        seats: selectedSeats.join(","),
-        quantity,
-        payment_method: paymentMethod,
-      });
-      setBooking(data.booking);
+  setSubmitting(true);
+  setError("");
+  try {
+    const data = await bookingsAPI.create({
+      event_id: event.id,
+      seats: selectedSeats.join(","),
+      quantity,
+      payment_method: paymentMethod,
+    });
+    setBooking(data.booking);
+    setSubmitting(false);
+
+    // Skip processing for cash
+    if (paymentMethod === "cash") {
       setStep(3);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setSubmitting(false);
+      return;
     }
-  };
+
+    setProcessing(true);
+    setTimeout(() => {
+      setProcessing(false);
+      setStep(3);
+    }, 3000);
+  } catch (err) {
+    setError(err.message);
+    setSubmitting(false);
+  }
+};
 
   return (
     <PageTransition>
@@ -130,7 +142,7 @@ function Booking() {
       <div className="grid-overlay" />
 
       <div className="booking-container">
-        {step < 3 && (
+        {step < 3 && !processing && (
           <button className="back-btn" onClick={() => step === 1 ? navigate(`/events/${id}`) : setStep(step - 1)}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
               <path d="M19 12H5M5 12l7 7M5 12l7-7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -139,7 +151,7 @@ function Booking() {
           </button>
         )}
 
-        {step < 3 && (
+        {step < 3 && !processing && (
           <div className="step-indicator">
             {STEPS.map((label, i) => (
               <div key={i} className="step-item">
@@ -298,6 +310,36 @@ function Booking() {
             </div>
           )}
 
+          {/* Processing Screen */}
+          {processing && (
+            <div className="processing-overlay">
+              <div className="processing-wrapper">
+                <div className="processing-ring">
+                  <div className="processing-spinner" />
+                  <div className="processing-icon">
+                    {{ card: "💳", upi: "📱", netbanking: "🏦" }[paymentMethod]}
+                  </div>
+                </div>
+                <h2 className="processing-title">Processing Payment</h2>
+                <p className="processing-subtitle">Please wait while we confirm your booking...</p>
+                <div className="processing-steps">
+                  <div className="proc-step proc-step-1">
+                    <div className="proc-dot" />
+                    <span>Verifying payment details</span>
+                  </div>
+                  <div className="proc-step proc-step-2">
+                    <div className="proc-dot" />
+                    <span>Securing your seats</span>
+                  </div>
+                  <div className="proc-step proc-step-3">
+                    <div className="proc-dot" />
+                    <span>Generating ticket</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Step 3 - Confirmation */}
           {step === 3 && booking && (
             <div className="confirmation-wrapper" style={{ width: "100%" }}>
@@ -330,7 +372,7 @@ function Booking() {
           )}
 
           {/* Order Summary */}
-          {step < 3 && (
+          {step < 3 && !processing && (
             <div className="order-summary">
               <div className="summary-card">
                 <h3 className="summary-title">Order Summary</h3>
@@ -357,7 +399,7 @@ function Booking() {
                 >
                   {submitting ? <span className="btn-spinner" style={{ borderColor: "rgba(6,13,26,0.3)", borderTopColor: "#060d1a" }} /> : (
                     <>
-                      {step === 1 ? "Proceed to Payment" : "Confirm Booking"}
+                      <span>{step === 1 ? "Proceed to Payment" : "Confirm Booking"} </span>
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                         <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                       </svg>

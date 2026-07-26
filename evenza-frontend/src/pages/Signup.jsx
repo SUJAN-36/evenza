@@ -144,12 +144,29 @@ function Signup() {
             )}
           </div>
 
-          <button type="submit" className="auth-btn" disabled={loading}>
-            {loading ? <span className="btn-spinner" /> : (
+          <button
+            type="submit"
+            className={`auth-btn ${loading ? "loading" : ""}`}
+            disabled={loading}
+          >
+            {loading ? (
+              <div className="evenza-loader">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            ) : (
               <>
                 <span>Create Account</span>
+
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path
+                    d="M3 8h10M9 4l4 4-4 4"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               </>
             )}
