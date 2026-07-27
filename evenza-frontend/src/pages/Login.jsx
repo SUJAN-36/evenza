@@ -11,6 +11,7 @@ function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -22,17 +23,24 @@ function Login() {
     setLoading(true);
     setError("");
 
-    try {
+   try {
       const data = await authAPI.login(formData);
+
       setStoredUser(data.user);
-      if (data.user.role === "admin") {
-        navigate("/admin");
-      } else {
-        navigate("/events");
-      }
+
+      setLoading(false);
+      setSuccess(true);
+
+      setTimeout(() => {
+        if (data.user.role === "admin") {
+          navigate("/admin");
+        } else {
+          navigate("/events");
+        }
+      }, 600);
+
     } catch (err) {
       setError(err.message);
-    } finally {
       setLoading(false);
     }
   };
@@ -116,10 +124,27 @@ function Login() {
 
          <button
             type="submit"
-            className={`auth-btn ${loading ? "loading" : ""}`}
-            disabled={loading}
+            className={`auth-btn ${loading ? "loading" : ""} ${success ? "success" : ""}`}
+            disabled={loading || success}
           >
-            {loading ? (
+            {success ? (
+              <svg
+                className="success-check"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <path
+                  d="M5 13l4 4L19 7"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+
+            ) : loading ? (
               <div className="evenza-loader">
                 <span></span>
                 <span></span>
