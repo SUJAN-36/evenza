@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { authAPI, setStoredUser } from "../services/api";
 import "../styles/auth.css";
 import PageTransition from "../components/PageTransition";
+import { motion, AnimatePresence } from "framer-motion";
 
 function Signup() {
   const navigate = useNavigate();
@@ -66,7 +67,27 @@ function Signup() {
         </div>
 
         <form className="auth-form" onSubmit={handleSubmit}>
-          {error && <div className="auth-error">{error}</div>}
+          <AnimatePresence>
+            {error && (
+              <motion.div
+                className="auth-error"
+                initial={{ opacity: 0 }}
+                animate={{
+                  opacity: 1,
+                  x: [0, -4, 4, -2, 2, 0],
+                }}
+                exit={{
+                  opacity: 0,
+                }}
+                transition={{
+                  duration: 0.35,
+                  ease: "easeOut",
+                }}
+              >
+                {error}
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           <div className="field-group">
             <label className="field-label">Full Name</label>

@@ -12,19 +12,40 @@ const request = async (method, endpoint, body = null) => {
   const user = getStoredUser();
   const headers = { "Content-Type": "application/json" };
 
-  // Send user_id and role as headers so Flask can identify the user
   if (user) {
-    headers["X-User-Id"]   = user.id;
+    headers["X-User-Id"] = user.id;
     headers["X-User-Role"] = user.role;
   }
 
-  const options = { method, headers, credentials: "include" };
+  const options = {
+    method,
+    headers,
+    credentials: "include",
+  };
+
   if (body) options.body = JSON.stringify(body);
 
-  const res = await fetch(`${BASE_URL}${endpoint}`, options);
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || "Something went wrong");
-  return data;
+  try {
+    const res = await fetch(`${BASE_URL}${endpoint}`, options);
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      throw new Error(data.error || "Something went wrong");
+    }
+
+    return data;
+
+  } catch (err) {
+    if (
+      err.message === "Failed to fetch" ||
+      err.message.includes("NetworkError")
+    ) {
+      throw new Error("Sorry bro its connection error. Please try again.");
+    }
+
+    throw err;
+  }
 };
 
 // ── Auth ──
