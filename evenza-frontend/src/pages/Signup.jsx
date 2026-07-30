@@ -10,22 +10,28 @@ function Signup() {
   const [formData, setFormData] = useState({ name: "", email: "", password: "", confirm: "" });
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const [buttonState, setButtonState] = useState("idle");
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+
     setError("");
+
+    if (buttonState !== "idle") {
+      setButtonState("idle");
+    }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setButtonState("loading");
+    setError("");
+
     if (formData.password !== formData.confirm) {
       setError("Passwords do not match");
+      setButtonState("idle");
       return;
     }
-    setLoading(true);
-    setError("");
 
     try {
       const data = await authAPI.signup({
@@ -36,16 +42,15 @@ function Signup() {
 
       setStoredUser(data.user);
 
-      setLoading(false);
-      setSuccess(true);
+      setButtonState("success");
 
       setTimeout(() => {
         navigate("/events");
-      }, 600);
+      }, 900);
 
     } catch (err) {
       setError(err.message);
-      setLoading(false);
+      setButtonState("idle");
     }
   };
 
@@ -175,10 +180,11 @@ function Signup() {
 
           <button
             type="submit"
-            className={`auth-btn ${loading ? "loading" : ""} ${success ? "success" : ""}`}
-            disabled={loading || success}
+            className={`auth-btn ${buttonState}`}
+            disabled={buttonState !== "idle"}
           >
-            {success ? (
+            {buttonState === "success" ? (
+
               <svg
                 className="success-check"
                 width="22"
@@ -195,13 +201,16 @@ function Signup() {
                 />
               </svg>
 
-            ) : loading ? (
+            ) : buttonState === "loading" ? (
+
               <div className="evenza-loader">
                 <span></span>
                 <span></span>
                 <span></span>
               </div>
+
             ) : (
+
               <>
                 <span>Create Account</span>
 
@@ -215,6 +224,7 @@ function Signup() {
                   />
                 </svg>
               </>
+
             )}
           </button>
         </form>
