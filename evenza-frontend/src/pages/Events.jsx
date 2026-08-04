@@ -3,6 +3,17 @@ import { useNavigate } from "react-router-dom";
 import { eventsAPI, savedAPI } from "../services/api";
 import "../styles/events.css";
 import PageTransition from "../components/PageTransition";
+import { motion } from "framer-motion";
+import {
+  fadeUp,
+  fade,
+  staggerContainer,
+  cardVariant,
+  fadeOnly,
+  slideUp,
+  popIn,
+} from "../animations/animations";
+import { pressAnimation } from "../animations/animations";
 
 const categories = [
   { id: "all",     label: "✦ All Events" },
@@ -18,8 +29,14 @@ function EventCard({ event, savedIds, onToggleSave }) {
   const isSaved = savedIds.includes(event.id);
 
   return (
-    <PageTransition>
-    <div className="event-card" onClick={() => navigate(`/events/${event.id}`)} style={{ cursor: "pointer" }}>
+
+    <motion.div
+      className="event-card"
+      variants={cardVariant}
+      whileTap={{ scale: 0.98 }}
+      onClick={() => navigate(`/events/${event.id}`)}
+      style={{ cursor: "pointer" }}
+      >
       <div className="event-card-img"
         style={event.image_url ? { backgroundImage: `url(${event.image_url})`, backgroundSize: "cover", backgroundPosition: "center" } : {}}>
         {!event.image_url && <div className="event-card-img-placeholder">🎟️</div>}
@@ -66,8 +83,8 @@ function EventCard({ event, savedIds, onToggleSave }) {
           </button>
         </div>
       </div>
-    </div>
-    </PageTransition>
+    </motion.div>
+
   );
 }
 
@@ -127,27 +144,48 @@ function Events() {
       <div className="grid-overlay" />
 
       <div className="events-container">
-        <div className="events-header">
-          <div className="badge">✦ Explore Events</div>
-          <h1 className="events-title">Find Your Next <span className="gradient-text">Experience</span></h1>
-          <div className="search-wrapper">
-            <svg className="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
-              <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="1.5"/>
-              <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" strokeWidth="1.5"/>
-            </svg>
-            <input type="text" className="search-input" placeholder="Search events or locations..."
-              value={search} onChange={(e) => setSearch(e.target.value)} />
-          </div>
-        </div>
+        <motion.div
+          className="events-header"
+          variants={staggerContainer}
+          initial="hidden"
+          animate="visible"
+        >
+          <motion.div
+            className="badge"
+            variants={fadeOnly}
+          >✦ Explore Events</motion.div>
+          <motion.h1
+            className="events-title"
+            variants={fadeUp}
+            >Find Your Next <span className="gradient-text">Experience</span>
+          </motion.h1>
 
-        <div className="category-tabs">
+          <motion.div className="search-wrapper" variants={slideUp} > 
+            <svg className="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+               <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="1.5"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" strokeWidth="1.5"/> 
+            </svg> 
+                <input type="text" className="search-input" 
+                       placeholder="Search events or locations..." 
+                       value={search} onChange={(e) => setSearch(e.target.value)} /> 
+          </motion.div> 
+                
+        </motion.div>
+
+        <motion.div
+          className="category-tabs"
+          variants={popIn}
+          initial="hidden"
+          animate="visible"
+          transition={{ delay: 0.15 }}
+        >
           {categories.map((cat) => (
             <button key={cat.id} className={`category-tab ${activeCategory === cat.id ? "active" : ""}`}
               onClick={() => setActiveCategory(cat.id)}>
               {cat.label}
             </button>
           ))}
-        </div>
+        </motion.div>
 
         {loading ? (
           <div className="events-grid">
@@ -170,13 +208,26 @@ function Events() {
           <div className="events-error"><span>⚠️</span><p>{error}</p></div>
         ) : (
           <>
-            <p className="results-count">{events.length} event{events.length !== 1 ? "s" : ""} found</p>
+            <motion.p
+              className="results-count"
+              variants={fadeOnly}
+              initial="hidden"
+              animate="visible"
+              transition={{ delay: 0.2 }}
+            >{events.length} event{events.length !== 1 ? "s" : ""} found
+            </motion.p>
+
             {events.length > 0 ? (
-              <div className="events-grid">
+              <motion.div
+                className="events-grid"
+                variants={staggerContainer}
+                initial="hidden"
+                animate="visible"
+                >
                 {events.map((event) => (
                   <EventCard key={event.id} event={event} savedIds={savedIds} onToggleSave={handleToggleSave} />
                 ))}
-              </div>
+              </motion.div>
             ) : (
               <div className="no-results">
                 <span className="no-results-icon">🔍</span>

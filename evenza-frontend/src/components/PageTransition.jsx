@@ -1,12 +1,13 @@
 import { motion } from "framer-motion";
+import { pageVariant } from "../animations/animations";
 
 function PageTransition({ children }) {
   return (
     <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
+      variants={pageVariant}
+      initial="initial"
+      animate="animate"
+      exit="exit"
     >
       {children}
     </motion.div>
